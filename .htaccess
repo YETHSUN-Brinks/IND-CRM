@@ -1,0 +1,38 @@
+# Enable mod_rewrite
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent rewriting if the requested file already has .php extension
+    RewriteCond %{REQUEST_URI} !\.php$ [NC]
+
+    # Ensure the requested file or directory does not exist before rewriting
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Append .php to the request
+    RewriteRule ^(.*)$ $1.php [L]
+    
+</IfModule>
+
+# Disable error display on the page
+php_flag display_startup_errors off
+php_flag display_errors off
+php_flag html_errors off
+php_flag log_errors on
+php_flag ignore_repeated_errors off
+php_flag ignore_repeated_source off
+php_flag report_memleaks on
+php_flag track_errors on
+php_value docref_root 0
+php_value docref_ext 0
+php_value error_reporting -1
+php_value log_errors_max_len 0
+
+
+# Handle fatal errors (500)
+ErrorDocument 500 /error-page.php
+
+# Redirect common errors to a user-friendly page
+ErrorDocument 404 /error-page.php
+ErrorDocument 403 /error-page.php
+ErrorDocument 401 /error-page.php
